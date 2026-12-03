@@ -1,4 +1,5 @@
 import os
+from fastapi import Depends
 from fastapi.security import OAuth2PasswordRequestForm, OAuth2PasswordBearer
 from passlib.context import CryptContext
 from sqlalchemy.orm import Session
@@ -54,8 +55,8 @@ def register_user(db: Session, register_user_request: model.UserResgisterRequest
         create_user_model = User(
             id=uuid4(),
             email=register_user_request.email,
-            name=register_user_request.name
-            current_currency=0
+            name=register_user_request.name,
+            current_currency=0,
             password=register_user_request.password
         )
         db.add(create_user_model)
@@ -72,6 +73,6 @@ CurrentUser = Annotated[model.TokenData, Depends(get_current_user)]
 def login_for_access_token(form_data: Annotated[OAuth2PasswordRequestForm, Depends()], db: Session) -> model.Token:
     user = authenticate_user(form_data.username, form_data.password, db)
     if not user:
-        raise AuthenticationError()
+        raise AuthenticatorError()
     token = create_access_token(user.email, user.id, timedelta(minutes=ACCESS_TOKEN_EXPIRE_MINUTES))
     return model.Token(access_token=token, token_type='bearer')
