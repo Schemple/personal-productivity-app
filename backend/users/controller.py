@@ -1,8 +1,8 @@
 from fastapi import status,APIRouter
 from uuid import UUID
 from . import model, service
-from ..database.core import DbSession
-from ..auth.service import CurrentUser
+from database.core import DbSession
+from auth.service import CurrentUser
 
 router = APIRouter(
     prefix='/users',

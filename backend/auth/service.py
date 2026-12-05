@@ -3,7 +3,7 @@ from fastapi import Depends
 from fastapi.security import OAuth2PasswordRequestForm, OAuth2PasswordBearer
 from passlib.context import CryptContext
 from sqlalchemy.orm import Session
-from backend.entities.user import User
+from entities.user import User
 import logging
 from uuid import UUID, uuid4
 from datetime import timedelta, datetime, timezone
@@ -11,7 +11,7 @@ from typing import Annotated
 import jwt
 from jwt.exceptions import JWTException
 from . import model
-from ..exceptions import AuthenticatorError
+from exceptions import AuthenticatorError
 
 SECRET_KEY = os.getenv("SECRET_KEY")
 ALGORITHM = os.getenv("ALGORITHM")

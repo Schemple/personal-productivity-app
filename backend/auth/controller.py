@@ -2,8 +2,8 @@ from typing import Annotated
 from fastapi import status,APIRouter, Request, Depends
 from fastapi.security import OAuth2PasswordRequestForm
 from . import model, service
-from ..database.core import DbSession
-from ..rate_limiting import limiter
+from database.core import DbSession
+from rate_limiting import limiter
 
 router = APIRouter(
     prefix='/auth',

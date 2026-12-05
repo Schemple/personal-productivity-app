@@ -2,9 +2,9 @@ from uuid import UUID
 from sqlalchemy.orm import Session
 from fastapi import HTTPException
 from . import model
-from backend.entities.user import User
-from backend.exceptions import UserNotFoundError, InvalidPasswordError, PasswordMismatchError
-from backend.auth.service import verify_password, get_password_hash
+from entities.user import User
+from exceptions import UserNotFoundError, InvalidPasswordError, PasswordMismatchError
+from auth.service import verify_password, get_password_hash
 import logging
 
 
