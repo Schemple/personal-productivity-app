@@ -1,11 +1,11 @@
 from pydantic import BaseModel
 from fastapi import FastAPI
-from api import include_router
-from logging_config import configure_logging, LogLevels
+from app.api import register_routes
+from app.logging_config import configure_logging, LogLevels
 
 configure_logging(LogLevels.debug)
 app = FastAPI()
-include_router(app)
+register_routes(app)
 
 @app.get("/")
 async def root():

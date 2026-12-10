@@ -3,7 +3,7 @@ from fastapi import Depends
 from fastapi.security import OAuth2PasswordRequestForm, OAuth2PasswordBearer
 from passlib.context import CryptContext
 from sqlalchemy.orm import Session
-from entities.user import User
+from app.entities.user import User
 import logging
 from uuid import UUID, uuid4
 from datetime import timedelta, datetime, timezone
@@ -11,7 +11,7 @@ from typing import Annotated
 import jwt
 from jwt.exceptions import JWTException
 from . import model
-from exceptions import AuthenticatorError
+from app.exceptions import AuthenticatorError
 
 SECRET_KEY = os.getenv("SECRET_KEY")
 ALGORITHM = os.getenv("ALGORITHM")
@@ -50,7 +50,7 @@ def verify_token(token: str) -> model.TokenData:
         logging.warning(f"Token verification failed: {str(e)}")
         raise AuthenticatorError()
 
-def register_user(db: Session, register_user_request: model.UserResgisterRequest) -> None:
+def register_user(db: Session, register_user_request: model.UserRegisterRequest) -> None:
     try:
         create_user_model = User(
             id=uuid4(),

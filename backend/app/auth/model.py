@@ -1,7 +1,7 @@
 from uuid import UUID
 from pydantic import BaseModel, EmailStr
 
-class RegisterUserRequest(BaseModel):
+class UserRegisterRequest(BaseModel):
     email: str
     name: str
     current_currency: int

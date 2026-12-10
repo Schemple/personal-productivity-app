@@ -14,10 +14,10 @@ def configure_logging(log_level: str = LogLevels.error):
     log_levels = [level.value for level in LogLevels]
 
     if log_level not in log_levels:
-        logging.basicConfig(level=LogLevels.error)
+        logging.basicConfig(level=LogLevels.error.value)
         return
     if log_level == LogLevels.debug:
-        logging.basicConfig(level=LogLevels.value, format=LOG_FORMAT_DEBUG)
+        logging.basicConfig(level=LogLevels.debug.value, format=LOG_FORMAT_DEBUG)
         return
 
     logging.basicConfig(level=log_level)
