@@ -5,7 +5,7 @@ from app.auth import service as auth_service
 from app.auth.model import UserRegisterRequest
 from app.exceptions import AuthenticatorError
 from fastapi.security import OAuth2PasswordRequestForm
-from src.entities.user import User
+from app.entities.user import User
 
 class TestAuthService:
     def test_verify_password(self):
@@ -38,8 +38,7 @@ class TestAuthService:
         assert token.token_type == "bearer"
         assert token.access_token is not None
 
-@pytest.mark.asyncio
-async def test_register_user(db_session):
+def test_register_user(db_session):
     request = UserRegisterRequest(
         email="new@example.com",
         password="1234567",

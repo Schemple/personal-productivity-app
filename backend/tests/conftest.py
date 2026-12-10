@@ -7,7 +7,7 @@ from sqlalchemy.orm import sessionmaker
 from app.database.core import Base
 from app.entities.user import User
 from app.auth.model import TokenData
-from app.aut.service import get_password_hash
+from app.auth.service import get_password_hash
 from app.rate_limiting import limiter
 
 @pytest.fixture(scope="function")

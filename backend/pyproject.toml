@@ -3,6 +3,7 @@ name = "app"
 version = "0.1.0"
 requires-python = ">=3.12"
 dependencies = [
+    "bcrypt==4.0.1",
     "fastapi[standard]>=0.165.0",
     "jwt>=1.4.0",
     "passlib>=1.9.5",
@@ -16,4 +17,9 @@ entrypoint = "app.main:app"
 [tool.uv.workspace]
 members = [
     "fastapi",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
 ]
